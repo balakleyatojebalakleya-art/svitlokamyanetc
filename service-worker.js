@@ -1,4 +1,4 @@
-const CACHE_NAME = "svitlo-kamianets-v3";
+const CACHE_NAME = "svitlo-kamianets-v4";
 const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {
