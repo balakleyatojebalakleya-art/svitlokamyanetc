@@ -1,6 +1,6 @@
 import json, re, os, html
 from urllib.request import Request, urlopen
-from urllib.parse import urljoin, unquote
+from urllib.parse import urljoin, unquote, quote
 from datetime import datetime, timezone
 from openpyxl import load_workbook
 from io import BytesIO
@@ -8,6 +8,7 @@ from io import BytesIO
 PAGE = "https://hoe.com.ua/page/pogodinni-vidkljuchennja"
 headers = {"User-Agent": "Mozilla/5.0 (compatible; SvitloKamianets/1.0)"}
 def get(url):
+    url = quote(url, safe=":/?&=%")
     with urlopen(Request(url, headers=headers), timeout=45) as r:
         return r.read()
 
@@ -21,6 +22,7 @@ if not xlsx_url:
 if not xlsx_url:
     raise SystemExit("Не знайдено офіційний XLSX-файл Кам'янець-Подільського РЕМ на сторінці оператора.")
 
+print("Завантажую офіційний файл адрес:", xlsx_url)
 book = load_workbook(BytesIO(get(xlsx_url)), read_only=True, data_only=True)
 entries = {}
 street_re = re.compile(r"^(вул\.?|вулиця|пров\.?|провулок|пл\.?|площа|просп\.?|пр-т|пр\.)", re.I)
