@@ -1,6 +1,6 @@
 import json, re, os, html
 from urllib.request import Request, urlopen
-from urllib.parse import urljoin
+from urllib.parse import urljoin, unquote
 from datetime import datetime, timezone
 from openpyxl import load_workbook
 from io import BytesIO
@@ -14,10 +14,10 @@ def get(url):
 page = get(PAGE).decode("utf-8", "replace")
 links = re.findall(r'href=["\']([^"\']+\.xlsx[^"\']*)["\']', page, re.I)
 links = [urljoin(PAGE, html.unescape(x)) for x in links]
-xlsx_url = next((x for x in links if "Кам" in x or "Kam" in x or "Кам" in html.unescape(x)), None)
+xlsx_url = next((x for x in links if "Кам" in unquote(x) or "Kam" in unquote(x)), None)
 if not xlsx_url:
     # Filename is URL-encoded; use the known official workbook location pattern from the page.
-    xlsx_url = next((x for x in links if "РЕМ" in html.unescape(x) or "РЕМ" in x), None)
+    xlsx_url = next((x for x in links if "РЕМ" in unquote(x)), None)
 if not xlsx_url:
     raise SystemExit("Не знайдено офіційний XLSX-файл Кам'янець-Подільського РЕМ на сторінці оператора.")
 
