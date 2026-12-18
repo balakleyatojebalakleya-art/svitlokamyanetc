@@ -51,6 +51,7 @@ jobs:
         run: |
           mkdir -p public
           cp index.html public/
+          cp manifest.json service-worker.js icon.svg icon-192.png icon-512.png public/
           cp -r data public/
       - uses: actions/upload-pages-artifact@v3
         with:
