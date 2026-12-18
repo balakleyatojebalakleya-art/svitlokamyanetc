@@ -40,6 +40,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Налаштувати GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Завантажити актуальний графік
         uses: actions/download-artifact@v4
         with:
