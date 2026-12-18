@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Світло Кам’янця",
+  "short_name": "Світлокам'янець",
+  "description": "Графік електропостачання та погода у Кам’янці-Подільському",
+  "lang": "uk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071b2b",
+  "theme_color": "#071b2b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
